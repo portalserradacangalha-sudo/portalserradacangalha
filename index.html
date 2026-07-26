@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Serra da Cangalha · Natureza, descanso e aventura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul-piscina:#3E96AE;
+    --azul-piscina-clara:#7FC1D3;
+    --verde-floresta:#33473A;
+    --verde-musgo:#5B6B4F;
+    --marrom-madeira:#6B4A34;
+    --marrom-escuro:#3E2C21;
+    --bege-areia:#EBE1CA;
+    --off-white:#FBF8F2;
+    --dourado:#B8904F;
+    --sombra: 0 20px 50px -20px rgba(62,44,33,0.25);
+    --raio: 22px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    color:var(--marrom-escuro);
+    background:var(--off-white);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    letter-spacing:0.3px;
+    margin:0;
+    color:var(--verde-floresta);
+  }
+  p{ line-height:1.75; font-weight:300; font-size:18px; color:#4a4038;}
+  a{ text-decoration:none; color:inherit; }
+  img{ display:block; max-width:100%; }
+  .eyebrow{
+    font-family:'Poppins',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:3.5px;
+    font-size:13px;
+    font-weight:500;
+    color:var(--dourado);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:32px;height:1px;
+    background:var(--dourado);
+    display:inline-block;
+  }
+  .wrap{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  section{ padding:120px 0; position:relative; }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:17px 34px;
+    border-radius:100px;
+    font-size:18px;
+    font-weight:500;
+    font-family:'Poppins',sans-serif;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .35s ease, box-shadow .35s ease, background .35s ease;
+  }
+  .btn-primary{
+    background:var(--off-white);
+    color:var(--verde-floresta);
+  }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 14px 30px -10px rgba(0,0,0,.35); }
+  .btn-outline{
+    border:1px solid rgba(251,248,242,.7);
+    color:var(--off-white);
+    background:transparent;
+  }
+  .btn-outline:hover{ background:rgba(251,248,242,.12); transform:translateY(-3px);}
+  .btn-dark{
+    background:var(--verde-floresta);
+    color:var(--off-white);
+  }
+  .btn-dark:hover{ background:var(--marrom-escuro); transform:translateY(-3px); box-shadow:0 14px 30px -10px rgba(0,0,0,.3);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    padding:22px 0;
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{
+    background:rgba(251,248,242,0.9);
+    backdrop-filter:blur(14px);
+    padding:14px 0;
+    box-shadow:0 8px 30px -20px rgba(0,0,0,.25);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    max-width:1280px; margin:0 auto; padding:0 32px;
+  }
+  .logo-group{ display:flex; align-items:center; gap:12px; }
+  .logo-group img{ height:44px; width:44px; border-radius:50%; }
+  .logo-text{
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px; line-height:1.1;
+    color:var(--off-white);
+    transition:color .4s ease;
+  }
+  header.scrolled .logo-text{ color:var(--verde-floresta); }
+  .logo-text b{ display:block; font-size:22px; font-weight:600; }
+  .nav-links{ display:flex; gap:34px; list-style:none; padding:0; margin:0; }
+  .nav-links a{
+    font-size:14.5px; font-weight:400; color:var(--off-white);
+    transition:color .4s ease, opacity .3s ease;
+    opacity:.92;
+  }
+  header.scrolled .nav-links a{ color:var(--marrom-escuro); }
+  .nav-links a:hover{ opacity:1; color:var(--dourado); }
+  .nav-cta{ display:flex; gap:14px; align-items:center;}
+  .nav-cta .btn{ padding:11px 22px; font-size:14px; }
+  header:not(.scrolled) .nav-cta .btn-primary{ background:var(--off-white); color:var(--verde-floresta);}
+  header.scrolled .nav-cta .btn-outline{ border-color:var(--verde-floresta); color:var(--verde-floresta);}
+  header.scrolled .nav-cta .btn-outline:hover{ background:rgba(51,71,58,.08); }
+  .burger{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    height:100vh; min-height:640px;
+    position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    object-position:center 30%;
+    transform:scale(1.08);
+    animation:heroZoom 18s ease-out forwards;
+  }
+  @keyframes heroZoom{ to{ transform:scale(1);} }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(30,26,18,.12) 0%, rgba(30,26,18,.08) 45%, rgba(30,26,18,.72) 100%);
+  }
+  .hero-content{
+    position:relative; z-index:2; color:var(--off-white);
+    display:flex; flex-direction:column; align-items:center;
+    padding:0 20px;
+    animation:heroRise 1.4s ease both;
+  }
+  .hero-content-bottom{
+    margin-top:auto;
+    padding-bottom:88px;
+  }
+  @keyframes heroRise{ from{ opacity:0; transform:translateY(26px);} to{opacity:1; transform:translateY(0);} }
+  .hero-badge{ width:96px; margin-bottom:26px; opacity:.96; filter:drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+  .hero-corner-badge{
+    position:absolute; top:26px; right:26px; z-index:3;
+    width:54px; height:54px; border-radius:50%;
+    opacity:.95; filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));
+  }
+  @media (max-width:600px){
+    .hero-corner-badge{ width:40px; height:40px; top:18px; right:18px; }
+  }
+  .hero h1{
+    color:var(--off-white);
+    font-size:clamp(42px, 6.4vw, 78px);
+    line-height:1.05;
+    font-weight:600;
+    text-shadow:0 6px 30px rgba(0,0,0,.25);
+  }
+  .hero .sub{
+    margin-top:22px; font-family:'Poppins',sans-serif; font-weight:300;
+    font-size:clamp(16px,2vw,21px); letter-spacing:.4px; max-width:560px;
+    color:rgba(251,248,242,.94);
+  }
+  .hero-ctas{ display:flex; gap:18px; margin-top:44px; flex-wrap:wrap; justify-content:center; }
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    z-index:2; color:var(--off-white); opacity:.8;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+  }
+  .scroll-cue .line{ width:1px; height:38px; background:rgba(251,248,242,.7); animation:scrollLine 2s ease-in-out infinite; }
+  @keyframes scrollLine{ 0%{ transform:scaleY(0); transform-origin:top;} 50%{transform:scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{transform:scaleY(0); transform-origin:bottom;} }
+
+  /* ---------- CRATER DIVIDER (signature element) ---------- */
+  .crater-divider{ width:100%; display:block; line-height:0; }
+  .crater-divider svg{ width:100%; height:auto; display:block; }
+
+  /* ---------- HISTORIA ---------- */
+  .historia{ background:var(--off-white); }
+  .historia-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  }
+  .historia-img{ position:relative; border-radius:var(--raio); overflow:hidden; box-shadow:var(--sombra); }
+  .historia-img img{ height:100%; object-fit:cover; }
+  .historia-img .tag{
+    position:absolute; bottom:26px; left:26px; background:rgba(251,248,242,.92);
+    padding:14px 22px; border-radius:14px; backdrop-filter:blur(6px);
+    font-family:'Cormorant Garamond',serif; color:var(--verde-floresta); font-size:16px;
+  }
+  .historia-img .tag b{ display:block; font-size:26px; }
+  .historia h2{ font-size:clamp(34px,3.6vw,50px); margin-bottom:26px; }
+  .historia .lead{ font-style:italic; font-family:'Cormorant Garamond',serif; font-size:23px; color:var(--verde-musgo); margin-bottom:22px; line-height:1.5;}
+  .highlight-box{
+    margin-top:32px; padding:30px 34px; background:var(--verde-floresta); color:var(--off-white);
+    border-radius:18px; font-family:'Cormorant Garamond',serif; font-size:24px; font-style:italic; line-height:1.45;
+    position:relative;
+  }
+
+  /* ---------- SOBRE SERRA ---------- */
+  .sobre-serra{ background:var(--bege-areia); }
+  .sobre-serra .top{ display:grid; grid-template-columns:1.1fr .9fr; gap:70px; align-items:start; margin-bottom:60px;}
+  .curio-list{ list-style:none; padding:0; margin:30px 0 0; display:flex; flex-direction:column; gap:18px;}
+  .curio-list li{ display:flex; gap:16px; align-items:flex-start; font-size:17px; color:var(--marrom-escuro); font-weight:400; }
+  .curio-list .num{ font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--dourado); font-weight:600; min-width:34px;}
+  .map-card{
+    border-radius:var(--raio); overflow:hidden; box-shadow:var(--sombra);
+    aspect-ratio:3/4;
+  }
+  .map-card img{ width:100%; height:100%; object-fit:cover; }
+  .fact-cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  .fact-card{
+    background:var(--off-white); border-radius:18px; padding:30px 26px;
+    box-shadow:0 12px 30px -18px rgba(62,44,33,.25);
+    transition:transform .35s ease;
+  }
+  .fact-card:hover{ transform:translateY(-6px); }
+  .fact-card .n{ font-family:'Cormorant Garamond',serif; font-size:40px; color:var(--azul-piscina); font-weight:600;}
+  .fact-card p{ font-size:15px; margin-top:8px; }
+
+  /* ---------- ENCONTRA AQUI ---------- */
+  .encontra{ background:var(--off-white); }
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 64px; }
+  .section-head h2{ font-size:clamp(34px,3.6vw,50px); }
+  .section-head .eyebrow{ justify-content:center; }
+  .section-head .eyebrow::before{ display:none; }
+  .grid-cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px; }
+  .item-card{
+    background:var(--bege-areia); border-radius:20px; padding:38px 28px;
+    text-align:left; transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .item-card:hover{ transform:translateY(-8px); box-shadow:0 22px 40px -20px rgba(62,44,33,.35); }
+  .item-card .ic{ width:46px; height:46px; margin-bottom:20px; color:var(--verde-floresta); }
+  .item-card h3{ font-size:22px; margin-bottom:8px; }
+  .item-card p{ font-size:15px; margin:0; }
+
+  /* ---------- FEATURE SECTION (Hospedagem, Camping, DayUse, Gastro, Aventura, Pesque) ---------- */
+  .feature{ background:var(--off-white); }
+  .feature.alt{ background:var(--bege-areia); }
+  .feature-grid{ display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .feature-grid.rev .imgblock{ order:2; }
+  .feature-grid.rev .textblock{ order:1; }
+  .feature h2{ font-size:clamp(32px,3.4vw,46px); margin-bottom:22px;}
+  .feature-list{ list-style:none; padding:0; margin:28px 0 34px; display:flex; flex-wrap:wrap; gap:12px 16px; }
+  .feature-list li{
+    font-size:14.5px; padding:9px 18px; background:var(--off-white);
+    border:1px solid rgba(107,74,52,.18); border-radius:100px; color:var(--verde-floresta); font-weight:500;
+  }
+  .feature.alt .feature-list li{ background:var(--off-white); }
+  .imgblock{ position:relative; }
+  .imgblock .main-img{ border-radius:var(--raio); overflow:hidden; box-shadow:var(--sombra); }
+  .imgblock .main-img img{ width:100%; height:520px; object-fit:cover; }
+  .imgblock .main-img.tall{ aspect-ratio:3/4; height:auto; }
+  .imgblock .main-img.tall img{ height:100%; }
+  .imgblock .float-img{
+    position:absolute; width:46%; border-radius:16px; overflow:hidden; box-shadow:0 20px 40px -18px rgba(0,0,0,.35);
+    border:6px solid var(--off-white);
+  }
+  .imgblock .float-img img{ width:100%; height:200px; object-fit:cover; }
+  .imgblock.pos-br .float-img{ bottom:-40px; right:-40px; }
+  .imgblock.pos-bl .float-img{ bottom:-40px; left:-40px; }
+
+  /* two image grid variant */
+  .imgblock.duo{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .imgblock.duo .cell{ border-radius:18px; overflow:hidden; box-shadow:var(--sombra); }
+  .imgblock.duo .cell img{ width:100%; height:260px; object-fit:cover; }
+  .imgblock.duo .cell.tall img{ height:100%; }
+  .imgblock.duo .cell.tall{ grid-row:span 2; }
+
+  /* ---------- LOCACAO / EVENTOS ---------- */
+  .eventos{
+    background:var(--verde-floresta);
+    color:var(--off-white);
+  }
+  .eventos h2{ color:var(--off-white); font-size:clamp(34px,3.6vw,52px); }
+  .eventos p{ color:rgba(251,248,242,.82); }
+  .eventos .grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:80px; align-items:center; }
+  .eventos .chips{ display:flex; flex-wrap:wrap; gap:12px; margin:30px 0 20px; }
+  .eventos .chips span{
+    border:1px solid rgba(251,248,242,.35); padding:10px 20px; border-radius:100px; font-size:14px;
+  }
+  .eventos .note{
+    margin-top:30px; padding:24px 26px; border-left:2px solid var(--dourado);
+    background:rgba(251,248,242,.06); border-radius:0 14px 14px 0; font-size:15.5px; color:rgba(251,248,242,.88);
+  }
+  .eventos .imgblock .main-img img{ height:560px; }
+  .eventos .imgblock .float-img{ border-color:var(--verde-floresta); }
+
+  /* ---------- POR QUE ---------- */
+  .porque{ background:var(--off-white); }
+  .porque-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:rgba(107,74,52,.15); border-radius:24px; overflow:hidden; }
+  .porque-item{ background:var(--off-white); padding:44px 30px; }
+  .porque-item .ic{ width:38px; height:38px; color:var(--dourado); margin-bottom:20px; }
+  .porque-item h3{ font-size:20px; margin-bottom:10px; }
+  .porque-item p{ font-size:14.5px; }
+
+  /* ---------- GALERIA ---------- */
+  .galeria{ background:var(--bege-areia); }
+  .mosaic{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:170px; gap:14px;
+  }
+  .mosaic a{ border-radius:16px; overflow:hidden; display:block; position:relative; }
+  .mosaic img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+  .mosaic a:hover img{ transform:scale(1.08); }
+  .mosaic .s2{ grid-column:span 2; }
+  .mosaic .r2{ grid-row:span 2; }
+
+  /* ---------- CHAMADA FINAL ---------- */
+  .final{
+    position:relative; height:82vh; min-height:560px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    overflow:hidden;
+  }
+  .final img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .final::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,26,18,.35), rgba(30,26,18,.65)); }
+  .final-content{ position:relative; z-index:2; color:var(--off-white); padding:0 24px; max-width:760px; }
+  .final h2{
+    color:var(--off-white); font-size:clamp(30px,4.4vw,54px); line-height:1.25;
+    text-shadow:0 6px 30px rgba(0,0,0,.3);
+  }
+  .final .btn{ margin-top:40px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--marrom-escuro); color:rgba(251,248,242,.85); padding:80px 0 34px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:60px; }
+  .footer-logo{ display:flex; align-items:center; gap:14px; margin-bottom:20px;}
+  .footer-logo img{ height:50px; width:50px; border-radius:50%; }
+  .footer-logo b{ font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--off-white); }
+  footer p{ color:rgba(251,248,242,.65); font-size:14.5px; }
+  footer h4{ font-family:'Poppins',sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:2px; color:var(--dourado); margin-bottom:22px; font-weight:500;}
+  .footer-links{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:13px; }
+  .footer-links a{ font-size:15px; color:rgba(251,248,242,.78); transition:color .3s; }
+  .footer-links a:hover{ color:var(--dourado); }
+  .footer-bottom{
+    margin-top:70px; padding-top:26px; border-top:1px solid rgba(251,248,242,.12);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:rgba(251,248,242,.5);
+  }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero img{ animation:none; transform:none; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .scroll-cue .line{ animation:none; }
+  }
+
+  @media (max-width:980px){
+    .nav-links{ display:none; }
+    section{ padding:80px 0; }
+    .historia-grid, .feature-grid, .eventos .grid{ grid-template-columns:1fr; gap:44px; }
+    .feature-grid.rev .imgblock, .feature-grid.rev .textblock{ order:initial; }
+    .sobre-serra .top{ grid-template-columns:1fr; }
+    .fact-cards{ grid-template-columns:repeat(2,1fr); }
+    .grid-cards{ grid-template-columns:repeat(2,1fr); }
+    .porque-grid{ grid-template-columns:repeat(2,1fr); }
+    .mosaic{ grid-template-columns:repeat(2,1fr); grid-auto-rows:160px; }
+    .footer-grid{ grid-template-columns:1fr 1fr; gap:40px; }
+    .imgblock .float-img{ display:none; }
+  }
+  @media (max-width:600px){
+    .wrap{ padding:0 22px; }
+    .fact-cards, .grid-cards, .porque-grid, .footer-grid{ grid-template-columns:1fr; }
+    .hero-ctas{ flex-direction:column; width:100%; align-items:center; }
+    .hero-ctas .btn{ width:100%; max-width:300px; justify-content:center; }
+    .mosaic{ grid-template-columns:1fr 1fr; }
+  }
+
+  :focus-visible{ outline:2px solid var(--azul-piscina); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <nav>
+    <div class="logo-group">
+      <img src="images/logo.png" alt="Portal Serra da Cangalha">
+      <div class="logo-text">Portal<b>Serra da Cangalha</b></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#historia">História</a></li>
+      <li><a href="#serra">A Serra</a></li>
+      <li><a href="#estrutura">Estrutura</a></li>
+      <li><a href="#hospedagem">Hospedagem</a></li>
+      <li><a href="#camping">Camping</a></li>
+      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener">Contato</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener" class="btn btn-primary">Reservar agora</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <img src="images/hero_entrance.jpg" alt="Entrada do Portal Serra da Cangalha entre palmeiras">
+  <div class="hero-content hero-content-bottom">
+    <p class="sub">Natureza, descanso e aventura em um só lugar.</p>
+    <div class="hero-ctas">
+      <a href="#historia" class="btn btn-outline">Conheça o Portal</a>
+      <a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener" class="btn btn-dark" style="background:var(--dourado);">Reservar agora</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Explore</span><span class="line"></span></div>
+</section>
+
+<!-- signature crater divider -->
+<div class="crater-divider">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C160,10 280,75 440,55 C600,35 700,80 860,50 C1020,20 1140,70 1300,45 C1370,33 1410,48 1440,40 L1440,0 L0,0 Z" fill="#FBF8F2"/>
+  </svg>
+</div>
+
+<!-- ============ NOSSA HISTÓRIA ============ -->
+<section class="historia" id="historia">
+  <div class="wrap historia-grid">
+    <div class="historia-img reveal">
+      <img src="images/crater_day.jpg" alt="Cratera da Serra da Cangalha vista do alto, durante o dia">
+      <div class="tag">220 milhões<b>de anos de história</b></div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Nossa história</div>
+      <h2>Onde tudo começou</h2>
+      <p class="lead">Há aproximadamente 220 milhões de anos, um meteorito atingiu esta região do norte do Tocantins, dando origem à Cratera da Serra da Cangalha, uma das crateras de impacto mais preservadas do Brasil.</p>
+      <p>Foi inspirados por essa riqueza natural que nasceu o Portal Serra da Cangalha. Criamos o Portal para ser muito mais do que um espaço de lazer: nosso propósito é ser a porta de entrada para a Serra da Cangalha, oferecendo experiências que conectam pessoas à natureza, ao descanso e à aventura.</p>
+      <p>Acreditamos que lugares como este têm o poder de desacelerar a rotina e recarregar a alma. Ainda somos um destino pouco explorado, mas trabalhamos diariamente para tornar a Serra da Cangalha conhecida por todos que valorizam o ecoturismo e experiências autênticas.</p>
+      <div class="highlight-box">"Mais do que receber visitantes, queremos formar admiradores da Serra da Cangalha."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE A SERRA ============ -->
+<section class="sobre-serra" id="serra">
+  <div class="wrap">
+    <div class="top">
+      <div class="reveal">
+        <div class="eyebrow">Sobre a Serra da Cangalha</div>
+        <h2 style="font-size:clamp(32px,3.4vw,46px); margin-bottom:22px;">Um patrimônio geológico no coração do Tocantins</h2>
+        <p>Formada pelo impacto de um meteorito há milhões de anos, a Serra da Cangalha é hoje um dos registros geológicos mais importantes e mais preservados do país, uma estrutura circular visível do alto, cercada por vegetação nativa do cerrado tocantinense.</p>
+        <ul class="curio-list">
+          <li><span class="num">01</span><span>Formação causada pelo impacto de um meteorito.</span></li>
+          <li><span class="num">02</span><span>Aproximadamente 220 milhões de anos de idade.</span></li>
+          <li><span class="num">03</span><span>Cerca de 13 km de diâmetro.</span></li>
+          <li><span class="num">04</span><span>Um dos patrimônios geológicos mais importantes do Brasil.</span></li>
+        </ul>
+      </div>
+      <div class="map-card reveal" style="aspect-ratio:4/3;">
+        <img src="images/crater_aerial2.jpg" alt="Vista aérea da Cratera da Serra da Cangalha">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O QUE VOCÊ ENCONTRA AQUI ============ -->
+<section class="encontra" id="estrutura">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Estrutura completa</div>
+      <h2>O que você encontra aqui</h2>
+    </div>
+    <div class="grid-cards">
+
+      <div class="item-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 17c1.5 1.3 3 1.3 4.5 0s3-1.3 4.5 0 3 1.3 4.5 0 3-1.3 4.5 0"/><path d="M2 21c1.5 1.3 3 1.3 4.5 0s3-1.3 4.5 0 3 1.3 4.5 0 3-1.3 4.5 0"/><path d="M6 17V6a2 2 0 0 1 2-2h1"/><circle cx="9" cy="4" r="1"/></svg>
+        <h3>Piscinas</h3><p>Águas naturais em meio ao verde, para toda a família.</p>
+      </div>
+      <div class="item-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 10v9M21 10v9M3 14h18M3 10l4-4h10l4 4"/><circle cx="7" cy="8" r="1"/></svg>
+        <h3>Hospedagem</h3><p>Cabanas e chalés confortáveis em contato com a natureza.</p>
+      </div>
+      <div class="item-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 20l7-14 4 8 3-5 4 11H3z"/></svg>
+        <h3>Camping</h3><p>Barracas sob as estrelas, com toda estrutura de apoio.</p>
+      </div>
+      <div class="item-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 10c0-3 2-6 8-6s8 3 8 6H4z"/><path d="M2 10h20M6 10v3m12-3v3M4 20h16M8 20v-4h8v4"/></svg>
+        <h3>Restaurante</h3><p>Sabores regionais preparados com carinho.</p>
+      </div>
+      <div class="item-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 18h16M6 18V9a6 6 0 0 1 12 0v9"/><path d="M9 9h6"/></svg>
+        <h3>Área para churrasco</h3><p>Espaços equipados para reunir família e amigos.</p>
+      </div>
+      <div class="item-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12s4-6 10-6c3 0 5 1.5 6 3l4 3-4 3c-1 1.5-3 3-6 3-6 0-10-6-10-6z"/><circle cx="16" cy="12" r="1"/></svg>
+        <h3>Pesque e Pague</h3><p>Lagos preparados para um dia de pescaria em família.</p>
+      </div>
+      <div class="item-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20c2-6 3-10 3-13a3 3 0 0 1 6 0c0 2-1 3-2 4M14 20l3-9 3 9M7 20h4m6 0h4"/></svg>
+        <h3>Passeio a cavalo</h3><p>Trilhas a cavalo em meio à vegetação nativa.</p>
+      </div>
+      <div class="item-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 20l6-14 4 8 2-4 6 10H3z"/><path d="M14 14l2-2 2 2"/></svg>
+        <h3>Trilha & Mirante</h3><p>Caminhos guiados até vistas privilegiadas da Serra.</p>
+      </div>
+      <div class="item-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 15c4 3 14 3 18 0"/><ellipse cx="12" cy="14" rx="9" ry="2.2"/><path d="M12 4v9M8 7l4-3 4 3"/></svg>
+        <h3>Caiaque</h3><p>Remadas tranquilas pelas águas do lago do Portal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOSPEDAGEM ============ -->
+<section class="feature" id="hospedagem">
+  <div class="wrap feature-grid">
+    <div class="imgblock pos-br reveal">
+      <div class="main-img tall"><img src="images/aframe_cabin.jpg" alt="Chalé em formato de A-frame entre as árvores"></div>
+      <div class="float-img"><img src="images/cabin_romantic.jpg" alt="Interior aconchegante de cabana rústica"></div>
+    </div>
+    <div class="textblock reveal">
+      <div class="eyebrow">Hospedagem</div>
+      <h2>Sua estadia, do seu jeito</h2>
+      <p>Cabanas e chalés de madeira, aconchegantes e cercados de natureza, pensados para diárias tranquilas: seja para casais em busca de sossego, seja para famílias que querem espaço para viver a experiência com calma.</p>
+      <ul class="feature-list">
+        <li>Aluguel por diária</li>
+        <li>Ideal para famílias</li>
+        <li>Ideal para casais</li>
+        <li>Wi-Fi</li>
+        <li>Frigobar</li>
+        <li>TV</li>
+        <li>Ar condicionado</li>
+        <li>Natureza & tranquilidade</li>
+      </ul>
+      <a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener" class="btn btn-dark">Consultar disponibilidade</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAMPING ============ -->
+<section class="feature alt" id="camping">
+  <div class="wrap feature-grid rev">
+    <div class="textblock reveal">
+      <div class="eyebrow">Camping</div>
+      <h2>Dormir sob o céu da Serra</h2>
+      <p>Uma experiência completa ao ar livre: barracas montadas em meio à vegetação, fogueira ao entardecer e o nascer do sol como despertador. Estrutura de banheiros, café da manhã e aluguel de barracas para quem quiser viver o camping sem se preocupar com o equipamento.</p>
+      <ul class="feature-list">
+        <li>Fotos noturnas & fogueira</li>
+        <li>Área verde</li>
+        <li>Banheiros</li>
+        <li>Aluguel de barracas</li>
+        <li>Café da manhã incluso</li>
+        <li>Nascer do sol</li>
+      </ul>
+      <a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener" class="btn btn-dark">Planejar meu camping</a>
+    </div>
+    <div class="imgblock pos-bl reveal">
+      <div class="main-img tall"><img src="images/camping_tent.jpg" alt="Barraca de camping montada na área verde do Portal"></div>
+      <div class="float-img"><img src="images/bonfire_close.jpg" alt="Fogueira acesa à noite no camping"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DAY USE ============ -->
+<section class="feature" id="dayuse">
+  <div class="wrap feature-grid">
+    <div class="imgblock duo reveal">
+      <div class="cell tall"><img src="images/pool_palms.jpg" alt="Piscina cercada de palmeiras"></div>
+      <div class="cell"><img src="images/kids_pool_day.jpg" alt="Crianças se divertindo na piscina em dia de sol"></div>
+      <div class="cell"><img src="images/playground.jpg" alt="Playground infantil na área verde"></div>
+    </div>
+    <div class="textblock reveal">
+      <div class="eyebrow">Day Use</div>
+      <h2>Um dia inteiro na natureza</h2>
+      <p>Sem precisar pernoitar, você aproveita toda a estrutura do Portal em um único dia: piscinas, natureza, restaurante, pesca, trilha, mirante e área para churrasco, tudo pensado para famílias, casais e grupos de amigos.</p>
+      <ul class="feature-list">
+        <li>Piscinas</li>
+        <li>Natureza</li>
+        <li>Restaurante</li>
+        <li>Pesca</li>
+        <li>Camping</li>
+        <li>Trilha</li>
+        <li>Área para churrasco</li>
+        <li>Mirante</li>
+      </ul>
+      <a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener" class="btn btn-dark">Programar meu day use</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GASTRONOMIA ============ -->
+<section class="feature alt" id="gastronomia">
+  <div class="wrap feature-grid rev">
+    <div class="textblock reveal">
+      <div class="eyebrow">Gastronomia</div>
+      <h2>Sabor que acompanha a paisagem</h2>
+      <p>De terça a sábado, você mesmo pode trazer sua carne e preparar seu churrasco, em um de nossos quiosques, eles possuem pia e churrasqueira para sua comodidade. Aos domingos servimos almoço no quilo, além de lanches e bebidas disponíveis durante toda a visita. Não é permitido entrar com bebida em hipótese alguma.</p>
+      <ul class="feature-list">
+        <li>Churrasco</li>
+        <li>Almoço no quilo (domingos)</li>
+        <li>Lanches & bebidas</li>
+        <li>Peixe fresco na hora</li>
+      </ul>
+      <a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener" class="btn btn-dark">Saber mais</a>
+    </div>
+    <div class="imgblock pos-bl duo reveal">
+      <div class="cell tall"><img src="images/fried_fish.jpg" alt="Peixe frito à milanesa servido com salada"></div>
+      <div class="cell"><img src="images/breakfast_fruit.jpg" alt="Mesa farta com frutas frescas e sucos naturais"></div>
+      <div class="cell"><img src="images/charcuterie_fireside.jpg" alt="Tábua de frios servida à luz da fogueira"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TURISMO E AVENTURA ============ -->
+<section class="feature" id="aventura">
+  <div class="wrap feature-grid">
+    <div class="imgblock pos-br duo reveal">
+      <div class="cell tall"><img src="images/horse_kids.jpg" alt="Crianças em passeio a cavalo no Portal"></div>
+      <div class="cell"><img src="images/kayak_woman.jpg" alt="Passeio de caiaque no lago do Portal"></div>
+      <div class="cell"><img src="images/horses_portrait.jpg" alt="Cavalos utilizados no passeio a cavalo"></div>
+    </div>
+    <div class="textblock reveal">
+      <div class="eyebrow">Turismo & Aventura</div>
+      <h2>Experiências que ficam na memória</h2>
+      <p>Trilhas que levam ao mirante, pores do sol que pintam a Serra de dourado, passeios a cavalo entre a vegetação nativa e momentos de observação da natureza: o Portal é o ponto de partida para viver o ecoturismo do jeito mais autêntico.</p>
+      <ul class="feature-list">
+        <li>Trilha</li>
+        <li>Mirante</li>
+        <li>Pôr do sol</li>
+        <li>Passeio a cavalo</li>
+        <li>Caiaque</li>
+        <li>Observação da natureza</li>
+        <li>Fotografia</li>
+      </ul>
+      <a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener" class="btn btn-dark">Explorar a Serra</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PESQUE E PAGUE ============ -->
+<section class="feature alt" id="pesque">
+  <div class="wrap feature-grid rev">
+    <div class="textblock reveal">
+      <div class="eyebrow">Pesque e Pague</div>
+      <h2>Um dia de pescaria em família</h2>
+      <p>Nossos lagos são preparados para receber pescadores de todas as idades. Você paga apenas pelo peso do que pescar, equipamentos podem ser alugados no local, e o clima é de tranquilidade, do amanhecer ao entardecer.</p>
+      <ul class="feature-list">
+        <li>Lagos preparados</li>
+        <li>Ideal para famílias</li>
+        <li>Pagamento por peso pescado</li>
+        <li>Aluguel de equipamentos</li>
+      </ul>
+      <a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener" class="btn btn-dark">Reservar meu horário</a>
+    </div>
+    <div class="imgblock duo reveal">
+      <div class="cell tall"><img src="images/kid_fishing.jpg" alt="Pai e filho pescando juntos à beira do lago"></div>
+      <div class="cell"><img src="images/man_fish.jpg" alt="Pescador exibindo peixe pescado no Portal"></div>
+      <div class="cell"><img src="images/lake_sunset_people.jpg" alt="Grupo observando o entardecer à beira do lago"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCAÇÃO DE ESPAÇOS / EVENTOS ============ -->
+<section class="eventos" id="eventos">
+  <div class="wrap grid">
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--dourado);">Locação de espaços</div>
+      <h2>Seu evento em meio à natureza</h2>
+      <p>O Portal Serra da Cangalha disponibiliza espaços para realização de pequenos eventos sociais e corporativos, celebrados sob a Serra, cercados de verde e boa energia.</p>
+      <div class="chips">
+        <span>Aniversários</span>
+        <span>Confraternizações</span>
+        <span>Reuniões familiares</span>
+        <span>Eventos empresariais</span>
+        <span>Encontros</span>
+        <span>Pequenos retiros</span>
+        <span>Passeios escolares</span>
+      </div>
+      <div class="note">
+        Além do amplo espaço, a locação já inclui cozinha, freezers, louças e talheres, cadeiras e mesas e som profissional para o seu evento.
+      </div>
+      <a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener" class="btn" style="background:var(--dourado); color:var(--marrom-escuro); margin-top:34px;">Planejar meu evento</a>
+    </div>
+    <div class="imgblock pos-br duo reveal">
+      <div class="cell tall"><img src="images/wedding_table.jpg" alt="Decoração de mesa para evento em meio à natureza"></div>
+      <div class="cell"><img src="images/wedding_aisle.jpg" alt="Corredor decorado para cerimônia ao ar livre"></div>
+      <div class="cell"><img src="images/wine_fireside.jpg" alt="Mesa com vinho e taças à luz da fogueira"></div>
+    </div>
+  </div>
+</section>
+
+<div class="crater-divider" style="transform:rotate(180deg);">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C160,10 280,75 440,55 C600,35 700,80 860,50 C1020,20 1140,70 1300,45 C1370,33 1410,48 1440,40 L1440,0 L0,0 Z" fill="#33473A"/>
+  </svg>
+</div>
+
+<!-- ============ POR QUE ESCOLHER ============ -->
+<section class="porque">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Por que escolher o Portal</div>
+      <h2>O que nos torna especiais</h2>
+    </div>
+    <div class="porque-grid">
+      <div class="porque-item reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2C7 7 4 11 4 15a8 8 0 0 0 16 0c0-4-3-8-8-13z"/></svg>
+        <h3>Natureza preservada</h3><p>Um dos patrimônios geológicos mais importantes do Brasil, a poucos passos de você.</p>
+      </div>
+      <div class="porque-item reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 10l9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2v-9z"/></svg>
+        <h3>Ambiente familiar</h3><p>Estrutura pensada para receber crianças, adultos e idosos com conforto.</p>
+      </div>
+      <div class="porque-item reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-4.35-9.5-9C.6 8 2 4 6 4c2 0 3.5 1.3 4 2 .5-.7 2-2 4-2 4 0 5.4 4 3.5 8-2.5 4.65-9.5 9-9.5 9z"/></svg>
+        <h3>Hospitalidade</h3><p>Atendimento próximo, do jeito que a Serra do Tocantins recebe seus visitantes.</p>
+      </div>
+      <div class="porque-item reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/></svg>
+        <h3>Segurança</h3><p>Espaço monitorado e preparado para o bem-estar de toda a família.</p>
+      </div>
+      <div class="porque-item reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 20V10l8-6 8 6v10M9 20v-6h6v6"/></svg>
+        <h3>Estrutura completa</h3><p>Piscinas, hospedagem, camping, restaurante e muito mais em um só lugar.</p>
+      </div>
+      <div class="porque-item reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 21c0-5 4-8 9-8s9 3 9 8M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+        <h3>Turismo de experiência</h3><p>Trilhas, mirante e passeios que conectam você à Serra da Cangalha.</p>
+      </div>
+      <div class="porque-item reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 20l6-14 4 8 2-4 6 10H3z"/></svg>
+        <h3>Camping & Hospedagem</h3><p>Fique quantos dias quiser, do jeito que combinar com sua viagem.</p>
+      </div>
+      <div class="porque-item reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 21v-7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+        <h3>Eventos</h3><p>Celebrações inesquecíveis embaladas pela paisagem da Serra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Galeria</div>
+      <h2>Um pouco do Portal</h2>
+    </div>
+    <div class="mosaic reveal">
+      <a class="s2 r2" href="#"><img src="images/drone_night_pool.jpg" alt="Vista aérea noturna da área de piscinas iluminada"></a>
+      <a href="#"><img src="images/pool_mushroom.jpg" alt="Piscina com fonte em formato de cogumelo"></a>
+      <a href="#"><img src="images/aframe_cabin.jpg" alt="Chalé A-frame ao entardecer"></a>
+      <a href="#"><img src="images/kayak_woman.jpg" alt="Passeio de caiaque no lago"></a>
+      <a class="s2" href="#"><img src="images/sunset_lake_tree.jpg" alt="Pôr do sol refletido no lago"></a>
+      <a href="#"><img src="images/kid_fishing.jpg" alt="Momento de pescaria em família"></a>
+      <a class="r2" href="#"><img src="images/wedding_aisle.jpg" alt="Decoração de cerimônia ao ar livre"></a>
+      <a class="s2" href="#"><img src="images/kids_pool_day.jpg" alt="Crianças brincando na piscina"></a>
+      <a href="#"><img src="images/playground.jpg" alt="Playground para as crianças"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAMADA FINAL ============ -->
+<section class="final">
+  <img src="images/crater_day.jpg" alt="Vista aérea da Serra da Cangalha">
+  <div class="final-content reveal">
+    <h2>A natureza tem uma história de milhões de anos.<br>Agora é a sua vez de fazer parte dela.</h2>
+    <a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener" class="btn" style="background:var(--dourado); color:var(--marrom-escuro);">Planeje sua visita</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contato">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="images/logo.png" alt="Portal Serra da Cangalha"><b>Portal Serra<br>da Cangalha</b></div>
+        <p>Natureza, descanso e aventura em um só lugar, no coração do Tocantins.</p>
+      </div>
+      <div>
+        <h4>Navegue</h4>
+        <ul class="footer-links">
+          <li><a href="#historia">Nossa história</a></li>
+          <li><a href="#hospedagem">Hospedagem</a></li>
+          <li><a href="#camping">Camping</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/5563992075940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener">WhatsApp: (63) 99207-5940</a></li>
+          <li><a href="https://wa.me/5563984910434?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Portal%20Serra%20da%20Cangalha." target="_blank" rel="noopener">WhatsApp: (63) 98491-0434</a></li>
+          <li><a href="https://www.instagram.com/portalserradacangalha2?igsh=cHlvbHhlNnA1ZXly&utm_source=qr" target="_blank" rel="noopener">@portalserradacangalha</a></li>
+          <li><a href="mailto:portalserradacangalha@gmail.com">portalserradacangalha@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visite</h4>
+        <ul class="footer-links">
+          <li><a href="#">Campos Lindos, Tocantins</a></li>
+          <li><a href="#">Ver no Google Maps</a></li>
+          <li><a href="#">Ter a Dom, 9h às 20h</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Portal Serra da Cangalha. Todos os direitos reservados.</span>
+      <span>Feito com respeito pela Serra da Cangalha.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive:true });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
